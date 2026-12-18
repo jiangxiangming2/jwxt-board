@@ -51,7 +51,7 @@ footer{padding:14px 26px 30px;color:#5f6878;font-size:12px;border-top:1px solid 
 <div class="cb">v19 · 已部署（Muse 通报）</div>
 <div class="bar"><span style="width:100%"></span></div>
 <div class="pn">100%</div>
-<ul class="ev"><li>实测线上 admin 入口 chunk 由 index-C5aANlGz.js 换成 index-iFe5Aaux.js；排课/日历 chunk index-BgwShSq1.js last-modified 2026-12-15 14:45:52 UTC（北京 12-15 22:45）</li><li>12-15 09:20 复核：v19 两包 sha256sum -c 全过；verify 日志 82,551 字节仅 1 处预期 ✗（步骤 6 负向9�片，结尾「✓ 全部通过」</li><li>交付树 2,358 文件 0 差异；v18 的 91 个红项枅清零（22 改 + 69 删，均与日历无关）</li><li>日历两文件 md5 四侧一致：EventCalendar.vue a0a2e7c5…f663、.scss 78e27d92…930a</li><li>第二关独竕筡查 5 次送审均因工具故陭无结议{；Muse 12-16 00:17 UTC 通报昨晚已部署</li></ul>
+<ul class="ev"><li>实测线上 admin 入口 chunk 由 index-C5aANlGz.js 换成 index-iFe5Aaux.js；排课/日历 chunk index-BgwShSq1.js last-modified 2026-12-15 14:45:52 UTC（北京 12-15 22:45）</li><li>12-15 09:20 复核：v19 两包 sha256sum -c 全过；verify 日志 82,551 字节仅 1 处预期 ✗（步骤 6 负向对照），结尾「✓ 全部通过」</li><li>交付树 2,358 文件 0 差异；v18 的 91 个红项清零（22 改 + 69 删，均与日历无关）</li><li>日历两文件 md5 四侧一致：EventCalendar.vue a0a2e7c5…f663、.scss 78e27d92…930a</li><li>第二关独立审查 5 次送审均因工具故障无结论；Muse 12-16 00:17 UTC 通报昨晚已部署</li></ul>
 <div class="nx"><b>下一步：</b>登录后台点一遍报名日红框、同日半绿半红做人工验收（总管未登录后台，未做点击验证）</div>
 </div>
 
@@ -84,7 +84,6 @@ footer{padding:14px 26px 30px;color:#5f6878;font-size:12px;border-top:1px solid 
 </section>
 
 <section class="col"><h2 style="border-color:#f0c674">已出厂 · 未上线<em>2</em></h2>
-
 <div class="card">
 <div class="ct">整改① 密钥出库 / 脱敏闸门</div>
 <div class="cb">v18 交付包</div>
@@ -93,7 +92,6 @@ footer{padding:14px 26px 30px;color:#5f6878;font-size:12px;border-top:1px solid 
 <ul class="ev"><li>Codex 第 4 轮复审：<b>可上生产</b>（12-07 07:43）</li><li>全量 64,671 文件 verify_all exit 0；2,427 文件逐字节 0 差异</li><li>包内闸门自检 41 红 / 36 绿 / 凭据矩阵 13-13 全过</li><li>包 sha256 4a395880cd65bd2c…</li></ul>
 <div class="nx"><b>下一步：</b>4 条非阻塞项待收口（重出包默认绕过闸门、§4.1 处方会红、backups/.aoci 残留、零碎笔误）</div>
 </div>
-
 <div class="card">
 <div class="ct">死代码清理（一档+二档）</div>
 <div class="cb">已在 Mac 源码执行</div>
@@ -105,7 +103,6 @@ footer{padding:14px 26px 30px;color:#5f6878;font-size:12px;border-top:1px solid 
 </section>
 
 <section class="col"><h2 style="border-color:#3b82f6">线上实测 · 12-18 00:05 UTC<em>1</em></h2>
-
 <div class="card">
 <div class="ct">生产 admin 现况</div>
 <div class="cb">已不是基线 6162e1e2</div>
@@ -117,7 +114,6 @@ footer{padding:14px 26px 30px;color:#5f6878;font-size:12px;border-top:1px solid 
 </section>
 
 <section class="col"><h2 style="border-color:#6b7280">部署口径<em>1</em></h2>
-
 <div class="card">
 <div class="ct">两关过完 → 直接部署</div>
 <div class="cb">现行口径</div>
