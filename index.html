@@ -1,122 +1,157 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="120">
-<title>墨韵教务系统 · 进度看板</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#0f1115;color:#e7eaf0;font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-header{padding:22px 26px 10px;border-bottom:1px solid #232833}
-h1{margin:0;font-size:20px;letter-spacing:.5px}
-.sub{color:#8b95a7;font-size:13px;margin-top:6px}
-.kpis{display:flex;gap:12px;flex-wrap:wrap;padding:16px 26px}
-.kpi{background:#171b23;border:1px solid #232833;border-radius:10px;padding:10px 16px;min-width:150px}
-.kpi b{display:block;font-size:20px}
-.kpi span{color:#8b95a7;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 26px 30px}
-@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.col h2{font-size:14px;margin:6px 0 10px;padding-left:8px;border-left:3px solid #444}
-.col h2 em{float:right;font-style:normal;color:#8b95a7;font-size:12px}
-.card{background:#171b23;border:1px solid #232833;border-radius:12px;padding:14px;margin-bottom:12px}
-.card.muted{opacity:.72}
-.ct{font-weight:600;font-size:15px}
-.cb{color:#7dd3a0;font-size:12px;margin:4px 0 10px}
-.card.muted .cb{color:#8b95a7}
-.bar{height:6px;background:#0b0d11;border-radius:4px;overflow:hidden}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e);border-radius:4px}
-.pn{text-align:right;font-size:11px;color:#8b95a7;margin:4px 0 8px}
-ul.ev{margin:0;padding-left:16px;font-size:12.5px;color:#b9c2d0}
-ul.ev li{margin:3px 0}
-.nx{margin-top:10px;font-size:12.5px;color:#f0c674;background:#1d1a10;border-left:2px solid #f0c674;padding:6px 8px;border-radius:4px}
-.tlwrap{padding:0 26px 26px}
-.tlwrap h3{font-size:13px;color:#8b95a7;font-weight:500;margin:0 0 8px}
-.tl{display:inline-block;background:#171b23;border:1px solid #232833;border-radius:20px;padding:4px 12px;margin:0 8px 8px 0;font-size:12px;color:#b9c2d0}
-.tl b{color:#7dd3a0;margin-right:4px}
-footer{padding:14px 26px 30px;color:#5f6878;font-size:12px;border-top:1px solid #232833}</style></head><body>
-<header>
-<h1>墨韵教务系统 · 进度看板</h1>
-<div class="sub">最后刷新 2026-12-21 07:02（北京时间） · 每 30 分钟自动重生成 · 线上 admin 已更新：入口 chunk index-iFe5Aaux（12-15 22:45 北京时间起）</div>
-</header>
-<div class="kpis">
-<div class="kpi"><b>4 条</b><span>12-15 晚已上线（Muse 通报）</span></div>
-<div class="kpi"><b>iFe5Aaux</b><span>线上 admin 入口 chunk（基线 C5aANlGz 已被换掉）</span></div>
-<div class="kpi"><b>12-15 22:45</b><span>线上前端构建时间（北京时间）</span></div>
-<div class="kpi"><b>2 条</b><span>已出厂 · 未上线</span></div>
-</div>
-<div class="grid">
-<section class="col"><h2 style="border-color:#22c55e">已上线 · 12-15 晚<em>4</em></h2>
-<div class="card">
-<div class="ct">日历：报名日红框 + 同日半绿半红</div>
-<div class="cb">v19 · 已部署（Muse 通报）</div>
-<div class="bar"><span style="width:100%"></span></div>
-<div class="pn">100%</div>
-<ul class="ev"><li>实测线上 admin 入口 chunk 由 index-C5aANlGz.js 换成 index-iFe5Aaux.js；排课/日历 chunk index-BgwShSq1.js last-modified 2026-12-15 14:45:52 UTC（北京 12-15 22:45）</li><li>12-15 09:20 复核：v19 两包 sha256sum -c 全过；verify 日志 82,551 字节仅 1 处预期 ✗（步骤 6 负向对照），结尾「✓ 全部通过」</li><li>交付树 2,358 文件 0 差异；v18 的 91 个红项清零（22 改 + 69 删，均与日历无关）</li><li>日历两文件 md5 四侧一致：EventCalendar.vue a0a2e7c5…f663、.scss 78e27d92…930a</li><li>第二关独立审查 5 次送审均因工具故障无结论；Muse 12-16 00:17 UTC 通报昨晚已部署</li></ul>
-<div class="nx"><b>下一步：</b>登录后台点一遍报名日红框、同日半绿半红做人工验收（总管未登录后台，未做点击验证）</div>
-</div>
-<div class="card">
-<div class="ct">扣课口径 B：去重 + 幂等 + 审计</div>
-<div class="cb">已部署（Muse 通报）</div>
-<div class="bar"><span style="width:100%"></span></div>
-<div class="pn">100%</div>
-<ul class="ev"><li>方案：只加 lesson_date / operation_id 两列，三条路径统一走 consume_lesson（12-14 定稿）</li><li>12-14 20:40 本机单测：test_lesson_deduct 21/21 通过</li><li>Muse 12-16 00:17 UTC 通报：扣课线昨晚已部署</li><li>总管从公网只能核到前端新构建；后端库表与接口改动这边无法直核</li></ul>
-<div class="nx"><b>下一步：</b>后台抽一条扣课流水，看 operation_id 是否写入（需要登录账号）</div>
-</div>
-<div class="card">
-<div class="ct">任务4 · AI 助手（含②③）</div>
-<div class="cb">已部署（Muse 通报）</div>
-<div class="bar"><span style="width:100%"></span></div>
-<div class="pn">100%</div>
-<ul class="ev"><li>Muse 12-16 00:17 UTC 通报：任务4 昨晚已部署</li><li>线上 admin 入口 chunk 与 AI 助手 chunk AIChatView-rOQ7kLwM.js 同为 2026-12-15 14:45:52 UTC 的新构建</li><li>总管这边没有任务4的验收日志，逐项功能未点验</li></ul>
-<div class="nx"><b>下一步：</b>按当初验收口径逐项人工点验</div>
-</div>
-<div class="card">
-<div class="ct">任务5 · AI 对话界面优化</div>
-<div class="cb">已部署（Muse 通报）</div>
-<div class="bar"><span style="width:100%"></span></div>
-<div class="pn">100%</div>
-<ul class="ev"><li>线上 AI 助手 chunk AIChatView-rOQ7kLwM.js（34,398 字节，last-modified 2026-12-15 14:45:52 UTC）内含：会话列表、批量导出、归档区、语音输入、快捷指令、确认单</li><li>Muse 12-16 00:17 UTC 通报：任务5 昨晚已部署</li></ul>
-<div class="nx"><b>下一步：</b>对话界面人工点验（气泡样式、会话列表）</div>
-</div>
-</section>
-<section class="col"><h2 style="border-color:#f0c674">已出厂 · 未上线<em>2</em></h2>
-<div class="card">
-<div class="ct">整改① 密钥出库 / 脱敏闸门</div>
-<div class="cb">v18 交付包</div>
-<div class="bar"><span style="width:95%"></span></div>
-<div class="pn">95%</div>
-<ul class="ev"><li>Codex 第 4 轮复审：<b>可上生产</b>（12-07 07:43）</li><li>全量 64,671 文件 verify_all exit 0；2,427 文件逐字节 0 差异</li><li>包内闸门自检 41 红 / 36 绿 / 凭据矩阵 13-13 全过</li><li>包 sha256 4a395880cd65bd2c…</li></ul>
-<div class="nx"><b>下一步：</b>4 条非阻塞项待收口（重出包默认绕过闸门、§4.1 处方会红、backups/.aoci 残留、零碎笔误）</div>
-</div>
-<div class="card">
-<div class="ct">死代码清理（一档+二档）</div>
-<div class="cb">已在 Mac 源码执行</div>
-<div class="bar"><span style="width:90%"></span></div>
-<div class="pn">90%</div>
-<ul class="ev"><li>证据包 12-08 08:08：删除后 75,436 文件</li><li>二档 23 个文件改写，符号全部消失（ALL_SYMBOLS_GONE）</li><li>前端 build 成功 36.8s，产物 md5 93bcc9d3</li><li>源码刷新 64,624 文件</li></ul>
-<div class="nx"><b>下一步：</b>NAS 后端 23 文件与备份对照已跑，结果待归档；线上未动</div>
-</div>
-</section>
-<section class="col"><h2 style="border-color:#3b82f6">线上实测 · 12-20 23:02 UTC<em>1</em></h2>
-<div class="card">
-<div class="ct">生产 admin 现况</div>
-<div class="cb">已不是基线 6162e1e2</div>
-<div class="bar"><span style="width:100%"></span></div>
-<div class="pn">已更新</div>
-<ul class="ev"><li>https://www.ximo-edu.cn/admin/ 返回 200，1,877 字节，md5 2771443f6ab549aa0e62470b704089e5（基线为 6162e1e2…）</li><li>入口 chunk index-iFe5Aaux.js（基线 index-C5aANlGz.js）；AIChatView、排课 chunk 的 last-modified 都是 2026-12-15 14:45:52 UTC</li><li>看板每次刷新都重新实测线上 admin，本页刷新时间见页首</li></ul>
-<div class="nx"><b>下一步：</b>每轮刷新重新实测；数字以实测为准</div>
-</div>
-</section>
-<section class="col"><h2 style="border-color:#6b7280">部署口径<em>1</em></h2>
-<div class="card">
-<div class="ct">两关过完 → 直接部署</div>
-<div class="cb">现行口径</div>
-<div class="bar"><span style="width:100%"></span></div>
-<div class="pn">已生效</div>
-<ul class="ev"><li>12-08 新规：独立审查 + 总管复验两关过完 → 直接部署（姜老师定）</li><li>12-15 晚这一批由 Muse 在 Mac 执行并通报；总管 12-16 00:17 UTC 收到催办后实测确认线上已变</li><li>12-07 至 12-15 22:45 前，线上一直是基线 6162e1e2</li></ul>
-<div class="nx"><b>下一步：</b>同一时间只允许一人部署；每次部署后刷新本看板</div>
-</div>
-</section>
-</div>
-<div class="tlwrap"><h3>最近交付与上线</h3><span class="tl"><b>v16</b> 12-07 01:40</span><span class="tl"><b>v17</b> 12-07 05:52</span><span class="tl"><b>v18</b> 12-07 07:43</span><span class="tl"><b>v19</b> 12-15 22:45 上线</span><span class="tl"><b>任务4 · 任务5 · 扣课B</b> 12-15 晚 上线（Muse 通报）</span></div>
-<footer>数据来源：线上 admin 页面与静态资源 HTTP 实测（12-20 23:02 UTC）、GitHub 提交记录、12-15 09:20 交付包复核记录、Muse 12-16 00:17 UTC 通报。
-没有进度数字的条目一律不写「大概」「应该」。</footer>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Source Code | F8ZUC | Rocket Powered Pastebin</title>
+    <meta name="author" content="Sergio Benitez" />
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      font-src data:;
+      style-src-attr 'unsafe-inline';
+      script-src 'none'
+    ">
+    <meta name="description" content="a simple, no-frills, command-line driven
+      pastebin service powered by the Rocket web framework.">
+    <link href="https:&#x2F;&#x2F;paste.rs/F8ZUC" rel="canonical">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/normalize.min.css">
+    <link rel="stylesheet" href="/code.min.css">
+  </head>
+  <body>
+    <main>
+      <div class="code gutter">
+        <pre><span>1&#10;</span><span>2&#10;</span><span>3&#10;</span><span>4&#10;</span><span>5&#10;</span><span>6&#10;</span><span>7&#10;</span><span>8&#10;</span><span>9&#10;</span><span>10&#10;</span><span>11&#10;</span><span>12&#10;</span><span>13&#10;</span><span>14&#10;</span><span>15&#10;</span><span>16&#10;</span><span>17&#10;</span><span>18&#10;</span><span>19&#10;</span><span>20&#10;</span><span>21&#10;</span><span>22&#10;</span><span>23&#10;</span><span>24&#10;</span><span>25&#10;</span><span>26&#10;</span><span>27&#10;</span><span>28&#10;</span><span>29&#10;</span><span>30&#10;</span><span>31&#10;</span><span>32&#10;</span><span>33&#10;</span><span>34&#10;</span><span>35&#10;</span><span>36&#10;</span><span>37&#10;</span><span>38&#10;</span><span>39&#10;</span><span>40&#10;</span><span>41&#10;</span><span>42&#10;</span><span>43&#10;</span><span>44&#10;</span><span>45&#10;</span><span>46&#10;</span><span>47&#10;</span><span>48&#10;</span><span>49&#10;</span><span>50&#10;</span><span>51&#10;</span><span>52&#10;</span><span>53&#10;</span><span>54&#10;</span><span>55&#10;</span><span>56&#10;</span><span>57&#10;</span><span>58&#10;</span><span>59&#10;</span><span>60&#10;</span><span>61&#10;</span><span>62&#10;</span><span>63&#10;</span><span>64&#10;</span><span>65&#10;</span><span>66&#10;</span><span>67&#10;</span><span>68&#10;</span><span>69&#10;</span><span>70&#10;</span><span>71&#10;</span><span>72&#10;</span><span>73&#10;</span><span>74&#10;</span><span>75&#10;</span><span>76&#10;</span><span>77&#10;</span><span>78&#10;</span><span>79&#10;</span><span>80&#10;</span><span>81&#10;</span><span>82&#10;</span><span>83&#10;</span><span>84&#10;</span><span>85&#10;</span><span>86&#10;</span><span>87&#10;</span><span>88&#10;</span><span>89&#10;</span><span>90&#10;</span><span>91&#10;</span><span>92&#10;</span><span>93&#10;</span><span>94&#10;</span><span>95&#10;</span><span>96&#10;</span><span>97&#10;</span><span>98&#10;</span><span>99&#10;</span><span>100&#10;</span><span>101&#10;</span><span>102&#10;</span><span>103&#10;</span><span>104&#10;</span><span>105&#10;</span><span>106&#10;</span><span>107&#10;</span><span>108&#10;</span><span>109&#10;</span><span>110&#10;</span><span>111&#10;</span><span>112&#10;</span><span>113&#10;</span><span>114&#10;</span><span>115&#10;</span><span>116&#10;</span><span>117&#10;</span><span>118&#10;</span><span>119&#10;</span><span>120&#10;</span><span>121&#10;</span><span>122&#10;</span></pre>
+      </div>
+      <div class="code text">
+          <pre style="background-color:#ffffff;">
+<span style="color:#323232;">&lt;!doctype html&gt;
+</span><span style="color:#323232;">&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+</span><span style="color:#323232;">&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+</span><span style="color:#323232;">&lt;meta http-equiv=&quot;refresh&quot; content=&quot;120&quot;&gt;
+</span><span style="color:#323232;">&lt;title&gt;墨韵教务系统 · 进度看板&lt;/title&gt;
+</span><span style="color:#323232;">&lt;style&gt;*{box-sizing:border-box}body{margin:0;background:#0f1115;color:#e7eaf0;font:15px/1.6 -apple-system,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif}
+</span><span style="color:#323232;">header{padding:22px 26px 10px;border-bottom:1px solid #232833}
+</span><span style="color:#323232;">h1{margin:0;font-size:20px;letter-spacing:.5px}
+</span><span style="color:#323232;">.sub{color:#8b95a7;font-size:13px;margin-top:6px}
+</span><span style="color:#323232;">.kpis{display:flex;gap:12px;flex-wrap:wrap;padding:16px 26px}
+</span><span style="color:#323232;">.kpi{background:#171b23;border:1px solid #232833;border-radius:10px;padding:10px 16px;min-width:150px}
+</span><span style="color:#323232;">.kpi b{display:block;font-size:20px}
+</span><span style="color:#323232;">.kpi span{color:#8b95a7;font-size:12px}
+</span><span style="color:#323232;">.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 26px 30px}
+</span><span style="color:#323232;">@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
+</span><span style="color:#323232;">@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</span><span style="color:#323232;">.col h2{font-size:14px;margin:6px 0 10px;padding-left:8px;border-left:3px solid #444}
+</span><span style="color:#323232;">.col h2 em{float:right;font-style:normal;color:#8b95a7;font-size:12px}
+</span><span style="color:#323232;">.card{background:#171b23;border:1px solid #232833;border-radius:12px;padding:14px;margin-bottom:12px}
+</span><span style="color:#323232;">.card.muted{opacity:.72}
+</span><span style="color:#323232;">.ct{font-weight:600;font-size:15px}
+</span><span style="color:#323232;">.cb{color:#7dd3a0;font-size:12px;margin:4px 0 10px}
+</span><span style="color:#323232;">.card.muted .cb{color:#8b95a7}
+</span><span style="color:#323232;">.bar{height:6px;background:#0b0d11;border-radius:4px;overflow:hidden}
+</span><span style="color:#323232;">.bar span{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e);border-radius:4px}
+</span><span style="color:#323232;">.pn{text-align:right;font-size:11px;color:#8b95a7;margin:4px 0 8px}
+</span><span style="color:#323232;">ul.ev{margin:0;padding-left:16px;font-size:12.5px;color:#b9c2d0}
+</span><span style="color:#323232;">ul.ev li{margin:3px 0}
+</span><span style="color:#323232;">.nx{margin-top:10px;font-size:12.5px;color:#f0c674;background:#1d1a10;border-left:2px solid #f0c674;padding:6px 8px;border-radius:4px}
+</span><span style="color:#323232;">.tlwrap{padding:0 26px 26px}
+</span><span style="color:#323232;">.tlwrap h3{font-size:13px;color:#8b95a7;font-weight:500;margin:0 0 8px}
+</span><span style="color:#323232;">.tl{display:inline-block;background:#171b23;border:1px solid #232833;border-radius:20px;padding:4px 12px;margin:0 8px 8px 0;font-size:12px;color:#b9c2d0}
+</span><span style="color:#323232;">.tl b{color:#7dd3a0;margin-right:4px}
+</span><span style="color:#323232;">footer{padding:14px 26px 30px;color:#5f6878;font-size:12px;border-top:1px solid #232833}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+</span><span style="color:#323232;">&lt;header&gt;
+</span><span style="color:#323232;">&lt;h1&gt;墨韵教务系统 · 进度看板&lt;/h1&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;sub&quot;&gt;最后刷新 2026-12-21 08:00（北京时间） · 每 30 分钟自动重生成 · 线上 admin 已更新：入口 chunk index-iFe5Aaux（12-15 22:45 北京时间起）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/header&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;kpis&quot;&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;kpi&quot;&gt;&lt;b&gt;4 条&lt;/b&gt;&lt;span&gt;12-15 晚已上线（Muse 通报）&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;kpi&quot;&gt;&lt;b&gt;iFe5Aaux&lt;/b&gt;&lt;span&gt;线上 admin 入口 chunk（基线 C5aANlGz 已被换掉）&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;kpi&quot;&gt;&lt;b&gt;12-15 22:45&lt;/b&gt;&lt;span&gt;线上前端构建时间（北京时间）&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;kpi&quot;&gt;&lt;b&gt;2 条&lt;/b&gt;&lt;span&gt;已出厂 · 未上线&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;grid&quot;&gt;
+</span><span style="color:#323232;">&lt;section class=&quot;col&quot;&gt;&lt;h2 style=&quot;border-color:#22c55e&quot;&gt;已上线 · 12-15 晚&lt;em&gt;4&lt;/em&gt;&lt;/h2&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;card&quot;&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;ct&quot;&gt;日历：报名日红框 + 同日半绿半红&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;cb&quot;&gt;v19 · 已部署（Muse 通报）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;bar&quot;&gt;&lt;span style=&quot;width:100%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;pn&quot;&gt;100%&lt;/div&gt;
+</span><span style="color:#323232;">&lt;ul class=&quot;ev&quot;&gt;&lt;li&gt;实测线上 admin 入口 chunk 由 index-C5aANlGz.js 换成 index-iFe5Aaux.js；排课/日历 chunk index-BgwShSq1.js last-modified 2026-12-15 14:45:52 UTC（北京 12-15 22:45）&lt;/li&gt;&lt;li&gt;12-15 09:20 复核：v19 两包 sha256sum -c 全过；verify 日志 82,551 字节仅 1 处预期 ✗（步骤 6 负向对照），结尾「✓ 全部通过」&lt;/li&gt;&lt;li&gt;交付树 2,358 文件 0 差异；v18 的 91 个红项清零（22 改 + 69 删，均与日历无关）&lt;/li&gt;&lt;li&gt;日历两文件 md5 四侧一致：EventCalendar.vue a0a2e7c5…f663、.scss 78e27d92…930a&lt;/li&gt;&lt;li&gt;第二关独立审查 5 次送审均因工具故障无结论；Muse 12-16 00:17 UTC 通报昨晚已部署&lt;/li&gt;&lt;/ul&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;nx&quot;&gt;&lt;b&gt;下一步：&lt;/b&gt;登录后台点一遍报名日红框、同日半绿半红做人工验收（总管未登录后台，未做点击验证）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;card&quot;&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;ct&quot;&gt;扣课口径 B：去重 + 幂等 + 审计&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;cb&quot;&gt;已部署（Muse 通报）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;bar&quot;&gt;&lt;span style=&quot;width:100%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;pn&quot;&gt;100%&lt;/div&gt;
+</span><span style="color:#323232;">&lt;ul class=&quot;ev&quot;&gt;&lt;li&gt;方案：只加 lesson_date / operation_id 两列，三条路径统一走 consume_lesson（12-14 定稿）&lt;/li&gt;&lt;li&gt;12-14 20:40 本机单测：test_lesson_deduct 21/21 通过&lt;/li&gt;&lt;li&gt;Muse 12-16 00:17 UTC 通报：扣课线昨晚已部署&lt;/li&gt;&lt;li&gt;总管从公网只能核到前端新构建；后端库表与接口改动这边无法直核&lt;/li&gt;&lt;/ul&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;nx&quot;&gt;&lt;b&gt;下一步：&lt;/b&gt;后台抽一条扣课流水，看 operation_id 是否写入（需要登录账号）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;card&quot;&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;ct&quot;&gt;任务4 · AI 助手（含②③）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;cb&quot;&gt;已部署（Muse 通报）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;bar&quot;&gt;&lt;span style=&quot;width:100%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;pn&quot;&gt;100%&lt;/div&gt;
+</span><span style="color:#323232;">&lt;ul class=&quot;ev&quot;&gt;&lt;li&gt;Muse 12-16 00:17 UTC 通报：任务4 昨晚已部署&lt;/li&gt;&lt;li&gt;线上 admin 入口 chunk 与 AI 助手 chunk AIChatView-rOQ7kLwM.js 同为 2026-12-15 14:45:52 UTC 的新构建&lt;/li&gt;&lt;li&gt;总管这边没有任务4的验收日志，逐项功能未点验&lt;/li&gt;&lt;/ul&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;nx&quot;&gt;&lt;b&gt;下一步：&lt;/b&gt;按当初验收口径逐项人工点验&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;card&quot;&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;ct&quot;&gt;任务5 · AI 对话界面优化&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;cb&quot;&gt;已部署（Muse 通报）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;bar&quot;&gt;&lt;span style=&quot;width:100%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;pn&quot;&gt;100%&lt;/div&gt;
+</span><span style="color:#323232;">&lt;ul class=&quot;ev&quot;&gt;&lt;li&gt;线上 AI 助手 chunk AIChatView-rOQ7kLwM.js（34,398 字节，last-modified 2026-12-15 14:45:52 UTC）内含：会话列表、批量导出、归档区、语音输入、快捷指令、确认单&lt;/li&gt;&lt;li&gt;Muse 12-16 00:17 UTC 通报：任务5 昨晚已部署&lt;/li&gt;&lt;/ul&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;nx&quot;&gt;&lt;b&gt;下一步：&lt;/b&gt;对话界面人工点验（气泡样式、会话列表）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/section&gt;
+</span><span style="color:#323232;">&lt;section class=&quot;col&quot;&gt;&lt;h2 style=&quot;border-color:#f0c674&quot;&gt;已出厂 · 未上线&lt;em&gt;2&lt;/em&gt;&lt;/h2&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;card&quot;&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;ct&quot;&gt;整改① 密钥出库 / 脱敏闸门&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;cb&quot;&gt;v18 交付包&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;bar&quot;&gt;&lt;span style=&quot;width:95%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;pn&quot;&gt;95%&lt;/div&gt;
+</span><span style="color:#323232;">&lt;ul class=&quot;ev&quot;&gt;&lt;li&gt;Codex 第 4 轮复审：&lt;b&gt;可上生产&lt;/b&gt;（12-07 07:43）&lt;/li&gt;&lt;li&gt;全量 64,671 文件 verify_all exit 0；2,427 文件逐字节 0 差异&lt;/li&gt;&lt;li&gt;包内闸门自检 41 红 / 36 绿 / 凭据矩阵 13-13 全过&lt;/li&gt;&lt;li&gt;包 sha256 4a395880cd65bd2c…&lt;/li&gt;&lt;/ul&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;nx&quot;&gt;&lt;b&gt;下一步：&lt;/b&gt;4 条非阻塞项待收口（重出包默认绕过闸门、§4.1 处方会红、backups/.aoci 残留、零碎笔误）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;card&quot;&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;ct&quot;&gt;死代码清理（一档+二档）&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;cb&quot;&gt;已在 Mac 源码执行&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;bar&quot;&gt;&lt;span style=&quot;width:90%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;pn&quot;&gt;90%&lt;/div&gt;
+</span><span style="color:#323232;">&lt;ul class=&quot;ev&quot;&gt;&lt;li&gt;证据包 12-08 08:08：删除后 75,436 文件&lt;/li&gt;&lt;li&gt;二档 23 个文件改写，符号全部消失（ALL_SYMBOLS_GONE）&lt;/li&gt;&lt;li&gt;前端 build 成功 36.8s，产物 md5 93bcc9d3&lt;/li&gt;&lt;li&gt;源码刷新 64,624 文件&lt;/li&gt;&lt;/ul&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;nx&quot;&gt;&lt;b&gt;下一步：&lt;/b&gt;NAS 后端 23 文件与备份对照已跑，结果待归档；线上未动&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/section&gt;
+</span><span style="color:#323232;">&lt;section class=&quot;col&quot;&gt;&lt;h2 style=&quot;border-color:#3b82f6&quot;&gt;线上实测 · 12-21 00:00 UTC&lt;em&gt;1&lt;/em&gt;&lt;/h2&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;card&quot;&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;ct&quot;&gt;生产 admin 现况&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;cb&quot;&gt;已不是基线 6162e1e2&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;bar&quot;&gt;&lt;span style=&quot;width:100%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;pn&quot;&gt;已更新&lt;/div&gt;
+</span><span style="color:#323232;">&lt;ul class=&quot;ev&quot;&gt;&lt;li&gt;https://www.ximo-edu.cn/admin/ 返回 200，1,877 字节，md5 2771443f6ab549aa0e62470b704089e5（基线为 6162e1e2…）&lt;/li&gt;&lt;li&gt;入口 chunk index-iFe5Aaux.js（基线 index-C5aANlGz.js）；AIChatView、排课 chunk 的 last-modified 都是 2026-12-15 14:45:52 UTC&lt;/li&gt;&lt;li&gt;看板每次刷新都重新实测线上 admin，本页刷新时间见页首&lt;/li&gt;&lt;/ul&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;nx&quot;&gt;&lt;b&gt;下一步：&lt;/b&gt;每轮刷新重新实测；数字以实测为准&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/section&gt;
+</span><span style="color:#323232;">&lt;section class=&quot;col&quot;&gt;&lt;h2 style=&quot;border-color:#6b7280&quot;&gt;部署口径&lt;em&gt;1&lt;/em&gt;&lt;/h2&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;card&quot;&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;ct&quot;&gt;两关过完 → 直接部署&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;cb&quot;&gt;现行口径&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;bar&quot;&gt;&lt;span style=&quot;width:100%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;pn&quot;&gt;已生效&lt;/div&gt;
+</span><span style="color:#323232;">&lt;ul class=&quot;ev&quot;&gt;&lt;li&gt;12-08 新规：独立审查 + 总管复验两关过完 → 直接部署（姜老师定）&lt;/li&gt;&lt;li&gt;12-15 晚这一批由 Muse 在 Mac 执行并通报；总管 12-16 00:17 UTC 收到催办后实测确认线上已变&lt;/li&gt;&lt;li&gt;12-07 至 12-15 22:45 前，线上一直是基线 6162e1e2&lt;/li&gt;&lt;/ul&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;nx&quot;&gt;&lt;b&gt;下一步：&lt;/b&gt;同一时间只允许一人部署；每次部署后刷新本看板&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;/section&gt;
+</span><span style="color:#323232;">&lt;/div&gt;
+</span><span style="color:#323232;">&lt;div class=&quot;tlwrap&quot;&gt;&lt;h3&gt;最近交付与上线&lt;/h3&gt;&lt;span class=&quot;tl&quot;&gt;&lt;b&gt;v16&lt;/b&gt; 12-07 01:40&lt;/span&gt;&lt;span class=&quot;tl&quot;&gt;&lt;b&gt;v17&lt;/b&gt; 12-07 05:52&lt;/span&gt;&lt;span class=&quot;tl&quot;&gt;&lt;b&gt;v18&lt;/b&gt; 12-07 07:43&lt;/span&gt;&lt;span class=&quot;tl&quot;&gt;&lt;b&gt;v19&lt;/b&gt; 12-15 22:45 上线&lt;/span&gt;&lt;span class=&quot;tl&quot;&gt;&lt;b&gt;任务4 · 任务5 · 扣课B&lt;/b&gt; 12-15 晚 上线（Muse 通报）&lt;/span&gt;&lt;/div&gt;
+</span><span style="color:#323232;">&lt;footer&gt;数据来源：线上 admin 页面与静态资源 HTTP 实测（12-21 00:00 UTC）、GitHub 提交记录、12-15 09:20 交付包复核记录、Muse 12-16 00:17 UTC 通报。
+</span><span style="color:#323232;">没有进度数字的条目一律不写「大概」「应该」。&lt;/footer&gt;
+</span><span style="color:#323232;">&lt;/body&gt;&lt;/html&gt;</span></pre>
+
+      </div>
+    </main>
+  </body>
+</html>
