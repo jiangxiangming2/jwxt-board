@@ -1,0 +1,23 @@
+name: board-refresh
+on:
+  push:
+    paths:
+      - '.github/workflows/board-refresh.yml'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and commit board
+        run: |
+          curl -fsSL https://dpaste.org/6nbr9/raw -o index.html
+          md5sum index.html
+          wc -c index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          if git diff --cached --quiet; then echo 'no change'; exit 0; fi
+          git commit -m '看板刷新 12-24 13:00'
+          git push
